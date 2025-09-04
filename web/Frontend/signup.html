@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Mali Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom Colors */
+        .bg-primary { background-color: #4A90E2; }
+        .text-primary { color: #4A90E2; }
+        .hover\:bg-primary-dark:hover { background-color: #357ABD; }
+        .border-primary { border-color: #4A90E2; }
+        .ring-primary:focus { --tw-ring-color: #4A90E2; }
+        .bg-primary-light { background-color: #EAF2FB; }
+
+        /* Cute background pattern */
+        .bg-cute-pattern {
+            background-color: #F8FAFC;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3ccircle fill='%23EAF2FB' cx='10' cy='10' r='2'/%3e%3c/svg%3e");
+        }
+        
+        /* Transition for multi-step form */
+        .form-step {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        /* Password strength bar transition */
+        #strength-bar > div {
+            transition: width 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-cute-pattern">
+
+    <!-- Header Section -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-primary">Mali Hub</a>
+             <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="text-gray-600 hover:text-primary transition duration-300">Features</a>
+                <a href="index.html" class="text-gray-600 hover:text-primary transition duration-300">About Us</a>
+                <a href="index.html" class="text-gray-600 hover:text-primary transition duration-300">FAQ</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="login.html" class="text-gray-600 hover:text-primary font-medium transition duration-300">Login</a>
+                <a href="signup.html" class="bg-primary text-white px-5 py-2 rounded-full shadow-md hover:bg-primary-dark transition duration-300">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="min-h-[calc(100vh-68px)] flex items-center justify-center p-4">
+        <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden md:grid md:grid-cols-2">
+            
+            <!-- Left Column: Engaging Content -->
+            <div class="hidden md:flex flex-col justify-center bg-primary text-white p-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Welcome to the Hub!</h2>
+                    <p class="opacity-80 mb-8">You're just a few steps away from taking control of your financial future. Here's what you can do with Mali Hub:</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 bg-white/20 h-12 w-12 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">Track Everything</h3>
+                                <p class="opacity-80 text-sm">Connect all your accounts for a clear view of your spending.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 bg-white/20 h-12 w-12 rounded-xl flex items-center justify-center">
+                               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">Save Smarter</h3>
+                                <p class="opacity-80 text-sm">Automate your savings with smart rules and reach your goals faster.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 bg-white/20 h-12 w-12 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">Invest with Confidence</h3>
+                                <p class="opacity-80 text-sm">Grow your wealth with micro-investing, starting with spare change.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Sign Up Form -->
+            <div class="p-8 md:p-10">
+                <!-- Progress Bar -->
+                <div class="mb-8">
+                    <div class="flex justify-between mb-2">
+                        <span id="step-text" class="text-sm font-medium text-primary">Step 1 of 2</span>
+                        <span id="step-title" class="text-sm text-gray-500">Account Details</span>
+                    </div>
+                    <div class="w-full bg-primary-light rounded-full h-2">
+                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Account Details -->
+                <div id="step-1" class="form-step">
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-bold text-gray-900">Create Your Account</h1>
+                        <p class="text-gray-500 mt-2">Start your journey to financial wellness!</p>
+                    </div>
+                    <form id="form-step-1" class="space-y-6">
+                        <div>
+                            <label for="full-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input id="full-name" name="full-name" type="text" required class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                            <input id="email" name="email" type="email" required class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <input id="password" name="password" type="password" required class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                            <!-- Password Strength Meter -->
+                            <div class="mt-2">
+                                <div class="flex justify-between items-center">
+                                    <span id="strength-text" class="text-xs font-medium text-gray-500"></span>
+                                </div>
+                                <div id="strength-bar" class="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                                    <div class="h-1.5 rounded-full"></div>
+                                </div>
+                            </div>
+                             <!-- Password Checklist -->
+                            <div id="password-checklist" class="mt-2 text-xs text-gray-500 space-y-1">
+                                <div id="check-length" class="flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div id="check-number" class="flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Includes a number</span>
+                                </div>
+                                <div id="check-uppercase" class="flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Includes an uppercase letter</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-lg font-semibold text-white bg-primary hover:bg-primary-dark transition-colors duration-300">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Verification Code -->
+                <div id="step-2" class="form-step hidden opacity-0 transform translate-x-8">
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-bold text-gray-900">Verify Your Email</h1>
+                        <p class="text-gray-500 mt-2">Enter the 6-digit code we sent to your email.</p>
+                    </div>
+                    <form id="form-step-2" class="space-y-6">
+                        <div id="verification-inputs" class="flex justify-center space-x-2">
+                            <input type="text" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                            <input type="text" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                            <input type="text" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                            <input type="text" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                            <input type="text" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                            <input type="text" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div id="error-message" class="text-red-500 text-sm text-center hidden">Invalid code. Please try again.</div>
+                        <div>
+                            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-lg font-semibold text-white bg-primary hover:bg-primary-dark transition-colors duration-300">
+                                Verify Account
+                            </button>
+                        </div>
+                    </form>
+                     <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-600">
+                            Didn't receive a code?
+                            <a href="#" class="font-medium text-primary hover:underline">
+                                Resend
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Success Message -->
+                 <div id="step-3" class="form-step hidden opacity-0 transform translate-x-8 text-center">
+                     <div class="flex items-center justify-center h-24 w-24 rounded-full bg-green-100 mx-auto mb-6">
+                        <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                     </div>
+                    <h1 class="text-2xl font-bold text-gray-900">Success!</h1>
+                    <p class="text-gray-500 mt-2">Your account has been verified. Welcome to Mali Hub!</p>
+                    <a href="#" class="mt-8 inline-block w-full bg-primary text-white px-5 py-3 rounded-full shadow-md hover:bg-primary-dark transition duration-300">Go to Dashboard</a>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account?
+                        <a href="#" class="font-medium text-primary hover:underline">
+                            Login
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Multi-step form logic
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+            const form1 = document.getElementById('form-step-1');
+            const form2 = document.getElementById('form-step-2');
+            
+            const progressBar = document.getElementById('progress-bar');
+            const stepText = document.getElementById('step-text');
+            const stepTitle = document.getElementById('step-title');
+
+            form1.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Hide step 1
+                step1.classList.add('opacity-0', 'transform', '-translate-x-8');
+                setTimeout(() => {
+                    step1.classList.add('hidden');
+                    // Show step 2
+                    step2.classList.remove('hidden');
+                    setTimeout(() => {
+                        step2.classList.remove('opacity-0', 'translate-x-8');
+                    }, 50);
+                }, 500);
+                
+                // Update progress bar
+                progressBar.style.width = '100%';
+                stepText.textContent = 'Step 2 of 2';
+                stepTitle.textContent = 'Verification';
+            });
+
+            // Verification code logic
+            const verificationInputs = document.getElementById('verification-inputs').querySelectorAll('input');
+            const errorMessage = document.getElementById('error-message');
+            const correctCode = "123456"; // For demo purposes
+
+            verificationInputs.forEach((input, index) => {
+                input.addEventListener('input', (e) => {
+                    if (e.target.value.length === 1 && index < verificationInputs.length - 1) {
+                        verificationInputs[index + 1].focus();
+                    }
+                });
+            });
+
+            form2.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let enteredCode = '';
+                verificationInputs.forEach(input => {
+                    enteredCode += input.value;
+                });
+
+                if (enteredCode === correctCode) {
+                    errorMessage.classList.add('hidden');
+                    // Hide step 2
+                    step2.classList.add('opacity-0', 'transform', '-translate-x-8');
+                    setTimeout(() => {
+                        step2.classList.add('hidden');
+                        // Show step 3 (Success)
+                        step3.classList.remove('hidden');
+                        setTimeout(() => {
+                            step3.classList.remove('opacity-0', 'translate-x-8');
+                        }, 50);
+                    }, 500);
+                    
+                    // Hide progress bar on success
+                    progressBar.parentElement.parentElement.classList.add('hidden');
+
+                } else {
+                    errorMessage.classList.remove('hidden');
+                }
+            });
+
+            // Password strength checker
+            const passwordInput = document.getElementById('password');
+            const strengthBar = document.getElementById('strength-bar').querySelector('div');
+            const strengthText = document.getElementById('strength-text');
+            const checkLength = document.getElementById('check-length');
+            const checkNumber = document.getElementById('check-number');
+            const checkUppercase = document.getElementById('check-uppercase');
+
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let score = 0;
+                
+                // Criteria
+                const hasLength = password.length >= 8;
+                const hasNumber = /\d/.test(password);
+                const hasUppercase = /[A-Z]/.test(password);
+
+                if (hasLength) score++;
+                if (hasNumber) score++;
+                if (hasUppercase) score++;
+
+                // Update checklist
+                checkLength.classList.toggle('text-green-500', hasLength);
+                checkNumber.classList.toggle('text-green-500', hasNumber);
+                checkUppercase.classList.toggle('text-green-500', hasUppercase);
+
+                // Update bar and text
+                switch (score) {
+                    case 0:
+                        strengthBar.style.width = '0%';
+                        strengthText.textContent = '';
+                        break;
+                    case 1:
+                        strengthBar.style.width = '33.33%';
+                        strengthBar.className = 'h-1.5 rounded-full bg-red-500';
+                        strengthText.textContent = 'Weak';
+                        strengthText.className = 'text-xs font-medium text-red-500';
+                        break;
+                    case 2:
+                        strengthBar.style.width = '66.66%';
+                        strengthBar.className = 'h-1.5 rounded-full bg-yellow-500';
+                        strengthText.textContent = 'Medium';
+                        strengthText.className = 'text-xs font-medium text-yellow-500';
+                        break;
+                    case 3:
+                        strengthBar.style.width = '100%';
+                        strengthBar.className = 'h-1.5 rounded-full bg-green-500';
+                        strengthText.textContent = 'Strong';
+                        strengthText.className = 'text-xs font-medium text-green-500';
+                        break;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mali Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom Colors */
+        .bg-primary { background-color: #4A90E2; }
+        .text-primary { color: #4A90E2; }
+        .hover\:bg-primary-dark:hover { background-color: #357ABD; }
+        .border-primary { border-color: #4A90E2; }
+        .ring-primary:focus { --tw-ring-color: #4A90E2; }
+        .bg-primary-light { background-color: #EAF2FB; }
+
+        /* Cute background pattern */
+        .bg-cute-pattern {
+            background-color: #F8FAFC;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3e%3ccircle fill='%23EAF2FB' cx='10' cy='10' r='2'/%3e%3c/svg%3e");
+        }
+        /* Benefit slider styles */
+        .benefit-slide {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-cute-pattern">
+
+    <!-- Header Section -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-primary">Mali Hub</a>
+             <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-gray-600 hover:text-primary transition duration-300">Features</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition duration-300">About Us</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition duration-300">FAQ</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="login.html" class="text-gray-600 hover:text-primary font-medium transition duration-300">Login</a>
+                <a href="signup.html" class="bg-primary text-white px-5 py-2 rounded-full shadow-md hover:bg-primary-dark transition duration-300">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="min-h-[calc(100vh-68px)] flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden md:grid md:grid-cols-2">
+            
+            <!-- Left Column: Engaging Content -->
+            <div class="hidden md:flex flex-col justify-center bg-primary text-white p-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Welcome Back!</h2>
+                    <p class="opacity-80 mb-8">Your financial dashboard is just a click away.</p>
+                    <div id="benefit-slider" class="relative h-40">
+                        <!-- Benefit 1 -->
+                        <div class="benefit-slide absolute top-0 left-0 w-full">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 bg-white/20 h-12 w-12 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold">Track Your Spending</h3>
+                                    <p class="opacity-80 text-sm mt-1">See where every shilling goes with automatic expense categorization.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Benefit 2 (hidden) -->
+                        <div class="benefit-slide hidden opacity-0 transform translate-y-4 absolute top-0 left-0 w-full">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 bg-white/20 h-12 w-12 rounded-xl flex items-center justify-center">
+                                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold">Reach Your Goals</h3>
+                                    <p class="opacity-80 text-sm mt-1">Our users save 2x faster by setting and automating their savings goals.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Benefit 3 (hidden) -->
+                        <div class="benefit-slide hidden opacity-0 transform translate-y-4 absolute top-0 left-0 w-full">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex-shrink-0 bg-white/20 h-12 w-12 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold">Invest Spare Change</h3>
+                                    <p class="opacity-80 text-sm mt-1">Turn your daily coffee into an investment with automatic round-ups.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Login Form -->
+            <div class="p-8 md:p-12">
+                 <!-- Logo for Mobile View -->
+                <div class="md:hidden text-center mb-8">
+                    <a href="#" class="text-3xl font-bold text-primary">Mali Hub</a>
+                </div>
+
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl font-bold text-gray-900">Login to Your Account</h1>
+                    <p class="text-gray-500 mt-2">Let's get you signed in.</p>
+                </div>
+
+                <form action="#" method="POST" class="space-y-6">
+                    <!-- Email Input -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+
+                    <!-- Password Input -->
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <a href="#" class="text-sm text-primary hover:underline">Forgot password?</a>
+                        </div>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-lg font-semibold text-white bg-primary hover:bg-primary-dark transition-colors duration-300">
+                            Login
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Don't have an account?
+                        <a href="#" class="font-medium text-primary hover:underline">
+                            Sign Up
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.benefit-slide');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.add('hidden', 'opacity-0', 'transform', 'translate-y-4');
+                });
+                slides[index].classList.remove('hidden');
+                setTimeout(() => {
+                    slides[index].classList.remove('opacity-0', 'translate-y-4');
+                }, 50);
+                currentSlide = index;
+            }
+
+            // Show first slide immediately
+            showSlide(0);
+
+            setInterval(() => {
+                let nextSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('opacity-0', 'transform', '-translate-y-4');
+                setTimeout(() => {
+                    showSlide(nextSlide);
+                }, 500);
+            }, 5000); // Change every 5 seconds
+        });
+    </script>
+</body>
+</html>

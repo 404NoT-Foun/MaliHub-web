@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mali Hub - Your Cute & Smart Financial Partner</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS (Animate on Scroll) Library for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Use Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom softer blue color */
+        .bg-primary { background-color: #4A90E2; }
+        .text-primary { color: #4A90E2; }
+        .hover\:bg-primary-dark:hover { background-color: #357ABD; }
+        .hover\:bg-primary:hover { background-color: #4A90E2; }
+        .bg-primary-light { background-color: #EAF2FB; }
+        .border-primary { border-color: #4A90E2; }
+        .accent-primary { accent-color: #4A90E2; }
+
+        /* Smooth transition for FAQ answers */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 200px; /* Adjust as needed for your content */
+            padding-top: 0.5rem;
+            padding-bottom: 1rem;
+        }
+        .faq-item svg {
+            transition: transform 0.3s ease-in-out;
+        }
+        .faq-item.open svg {
+            transform: rotate(180deg);
+        }
+
+        /* Animated Gradient Background */
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-gradient {
+            background: linear-gradient(-45deg, #EAF2FB, #ffffff, #EAF2FB, #ffffff);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+        
+        /* Typed.js cursor style */
+        .typed-cursor {
+            font-size: 3.75rem; /* 6xl */
+            color: #4A90E2;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+
+    <!-- Header Section -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="text-2xl font-bold text-primary">Mali Hub</a>
+            
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#features" class="text-gray-600 hover:text-primary transition duration-300">Features</a>
+                <a href="#calculator" class="text-gray-600 hover:text-primary transition duration-300">Calculator</a>
+                <a href="#about" class="text-gray-600 hover:text-primary transition duration-300">About Us</a>
+                <a href="#faq" class="text-gray-600 hover:text-primary transition duration-300">FAQ</a>
+            </div>
+            
+            <!-- Login/Sign Up Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="login.html" class="text-gray-600 hover:text-primary font-medium transition duration-300">Login</a>
+                <a href="signup.html" class="bg-primary text-white px-5 py-2 rounded-full shadow-md hover:bg-primary-dark transition duration-300">Sign Up</a>
+            </div>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 hover:text-primary focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden px-6 pb-4 space-y-2">
+            <a href="#features" class="block text-gray-600 hover:text-primary transition duration-300">Features</a>
+            <a href="#calculator" class="block text-gray-600 hover:text-primary transition duration-300">Calculator</a>
+            <a href="#about" class="block text-gray-600 hover:text-primary transition duration-300">About Us</a>
+            <a href="#faq" class="block text-gray-600 hover:text-primary transition duration-300">FAQ</a>
+            <div class="border-t pt-4 space-y-2">
+                 <a href="login.html" class="block text-gray-600 hover:text-primary font-medium transition duration-300">Login</a>
+                <a href="signup.html" class="block bg-primary text-white text-center px-4 py-2 rounded-full shadow-md hover:bg-primary-dark transition duration-300">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="animated-gradient pt-20 pb-16 md:pt-28 md:pb-24">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight h-24 md:h-36">
+                    <span id="typed-headline"></span>
+                </h1>
+                <p data-aos="fade-up" data-aos-delay="200" class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                    Mali Hub helps you track, pay, save, and invest your money with friendly tools. Go from basic budgeting to long-term wealth creation, all in one place.
+                </p>
+                <div data-aos="fade-up" data-aos-delay="400" class="mt-10">
+                    <a href="#" class="bg-primary text-white px-8 py-4 rounded-full shadow-lg text-lg font-semibold hover:bg-primary-dark transition duration-300 transform hover:scale-105">
+                        Get Started for Free
+                    </a>
+                </div>
+                <!-- App Store Buttons -->
+                <div data-aos="fade-up" data-aos-delay="500" class="mt-8 flex justify-center items-center space-x-4">
+                    <!-- iOS App Store Button -->
+                    <a href="#" class="bg-black text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-gray-800 transition duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.665 16.335c-.71 2.23-2.48 4.21-4.22 4.21-1.21 0-2.02-.73-3.23-.73-.98 0-1.95.7-3.22.7-1.78 0-3.61-1.88-4.32-4.07-.93-2.85.12-5.97 2.3-7.9 1.1-.98 2.3-1.57 3.72-1.57 1.25 0 2.23.67 3.15.67.88 0 1.9-.72 3.28-.67 1.6-.05 3.03.88 3.93 2.2.33.48.57 1.03.73 1.58-.02.01-.5 0-1.4.04zM15.135 4.815c.8-.93 1.3-2.23 1.15-3.52-.95.05-2.23.62-3.03 1.55-.73.85-1.4 2.13-1.25 3.43.98.1 2.28-.55 3.13-1.46z"/></svg>
+                        <div>
+                            <p class="text-xs">Download on the</p>
+                            <p class="text-lg font-semibold">App Store</p>
+                        </div>
+                    </a>
+                    <!-- Android Google Play Button -->
+                    <a href="#" class="bg-black text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-gray-800 transition duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.53,10.26,5.15,1.55a1.3,1.3,0,0,0-1.9,1.13V21.32a1.3,1.3,0,0,0,1.9,1.13l16.38-8.71A1.3,1.3,0,0,0,21.53,10.26ZM6.45,20.09V3.91L18.8,12Z"/></svg>
+                        <div>
+                            <p class="text-xs">GET IT ON</p>
+                            <p class="text-lg font-semibold">Google Play</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-gray-900">How Mali Hub Works</h2>
+                    <p data-aos="fade-up" data-aos-delay="100" class="mt-4 text-gray-600">Get started on your financial journey in three simple steps.</p>
+                </div>
+                <div class="relative">
+                    <!-- Dotted Line for Desktop -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 border-t-2 border-dashed border-gray-300" style="transform: translateY(-50%);"></div>
+                    <div class="relative grid grid-cols-1 md:grid-cols-3 gap-12">
+                        <!-- Step 1 -->
+                        <div class="text-center group" data-aos="fade-up">
+                            <div class="relative z-10 flex items-center justify-center h-20 w-20 rounded-full bg-primary-light mx-auto mb-4 border-4 border-gray-50 shadow-lg group-hover:bg-primary transition-colors duration-300 transform group-hover:scale-110">
+                                <span class="text-2xl font-bold text-primary group-hover:text-white">1</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Connect Your Accounts</h3>
+                            <p class="text-gray-600">Securely link your bank and mobile money accounts for a complete financial picture.</p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                            <div class="relative z-10 flex items-center justify-center h-20 w-20 rounded-full bg-primary-light mx-auto mb-4 border-4 border-gray-50 shadow-lg group-hover:bg-primary transition-colors duration-300 transform group-hover:scale-110">
+                                <span class="text-2xl font-bold text-primary group-hover:text-white">2</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Get Smart Insights</h3>
+                            <p class="text-gray-600">Our app automatically categorizes spending and gives you personalized insights.</p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="text-center group" data-aos="fade-up" data-aos-delay="400">
+                            <div class="relative z-10 flex items-center justify-center h-20 w-20 rounded-full bg-primary-light mx-auto mb-4 border-4 border-gray-50 shadow-lg group-hover:bg-primary transition-colors duration-300 transform group-hover:scale-110">
+                                <span class="text-2xl font-bold text-primary group-hover:text-white">3</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Grow Your Wealth</h3>
+                            <p class="text-gray-600">Use features like automated savings and micro-investing to build your future effortlessly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Savings Calculator Section -->
+        <section id="calculator" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-gray-900">See How Your Savings Can Grow</h2>
+                <p data-aos="fade-up" data-aos-delay="100" class="mt-4 text-gray-600 max-w-2xl mx-auto">Even small amounts, saved consistently, can add up to something big. See for yourself!</p>
+                <div data-aos="fade-up" data-aos-delay="200" class="mt-12 max-w-lg mx-auto bg-gray-50 p-8 rounded-2xl shadow-xl">
+                    <div id="piggy-bank-container" class="mb-6 transition-transform duration-500">
+                         <svg id="piggy-bank-svg" class="w-24 h-24 mx-auto text-primary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M49,34c0-3.866-3.134-7-7-7H22c-3.866,0-7,3.134-7,7v12c0,3.866,3.134,7,7,7h20c3.866,0,7-3.134,7-7V34z" fill="#EAF2FB"/><path d="M42,27v-4c0-2.209-1.791-4-4-4h-4" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15,41v-2c0-2.209-1.791-4-4-4h2" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53,38c1.657,0,3-1.343,3-3s-1.343-3-3-3" stroke="#357ABD" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="38" r="2" fill="#357ABD"/><path d="M22,53h20" stroke="#357ABD" stroke-width="2" stroke-linecap="round"/><path d="M26,53v-2" stroke="#357ABD" stroke-width="2" stroke-linecap="round"/><path d="M38,53v-2" stroke="#357ABD" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="22" r="4" fill="#87D3F8"/></svg>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <label for="daily-saving" class="font-medium">Daily Saving Amount:</label>
+                        <span id="saving-amount-display" class="font-bold text-primary text-2xl">5,000 UGX</span>
+                    </div>
+                    <input type="range" id="daily-saving" min="500" max="20000" step="500" value="5000" class="w-full h-2 bg-primary-light rounded-lg appearance-none cursor-pointer accent-primary">
+                    <div class="mt-8 text-left p-6 bg-white rounded-xl transform transition-transform duration-300" id="result-card">
+                        <p class="text-gray-600">In one year, you could save:</p>
+                        <p id="yearly-total" class="text-3xl font-bold text-gray-900 mt-1">1,825,000 UGX</p>
+                        <p class="text-gray-500 text-sm mt-2">Enough for a new phone or a business startup!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-gray-900">All The Tools You Need to Succeed</h2>
+                    <p data-aos="fade-up" data-aos-delay="100" class="mt-4 text-gray-600">From smart predictions to automated savings, we've got you covered.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <!-- Feature Cards with 3D Tilt Effect -->
+                    <div data-aos="fade-up" data-aos-delay="200" class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-center">
+                        <div class="flex items-center justify-center h-24 w-24 rounded-full bg-primary-light mx-auto mb-6">
+                            <svg class="w-12 h-12 text-primary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4,36c0-5.523,4.477-10,10-10h36c5.523,0,10,4.477,10,10v18H4V36z" fill="#EAF2FB"/><path d="M60,40v10H4V40c0-3.314,2.686-6,6-6h44C57.314,34,60,36.686,60,40z" fill="#4A90E2"/><path d="M14,34v-4c0-2.209,1.791-4,4-4h28c2.209,0,4,1.791,4,4v4" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24,14l-4,8h24l-4-8" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32,14V4" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26,4h12" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Predictive Cash Flow</h3>
+                        <p class="text-gray-600">Our AI predicts cash shortfalls before they happen.</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="300" class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-center">
+                        <div class="flex items-center justify-center h-24 w-24 rounded-full bg-primary-light mx-auto mb-6">
+                            <svg class="w-12 h-12 text-primary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20,54V26c0-6.627,5.373-12,12-12s12,5.373,12,12v28" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20,32h24" stroke="#357ABD" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="54" r="6" fill="#4A90E2"/><path d="M32,48v-8" stroke="#357ABD" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="10" r="4" fill="#87D3F8"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Micro-Investing</h3>
+                        <p class="text-gray-600">Automatically invest your spare change to grow your wealth.</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="400" class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-center">
+                        <div class="flex items-center justify-center h-24 w-24 rounded-full bg-primary-light mx-auto mb-6">
+                           <svg class="w-12 h-12 text-primary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12,52h40L32,12L12,52z" fill="#EAF2FB"/><path d="M32,12v40" stroke="#357ABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22,36h20" stroke="#4A90E2" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="8" r="4" fill="#87D3F8"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Smart Goal Setting</h3>
+                        <p class="text-gray-600">Create visual goals and track your progress automatically.</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="500" class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-center">
+                        <div class="flex items-center justify-center h-24 w-24 rounded-full bg-primary-light mx-auto mb-6">
+                           <svg class="w-12 h-12 text-primary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="18" width="44" height="28" rx="4" fill="#EAF2FB"/><rect x="10" y="24" width="44" height="8" fill="#4A90E2"/><path d="M18,38h12" stroke="#357ABD" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Seamless Payments</h3>
+                        <p class="text-gray-600">Pay bills and send money directly from the app.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 bg-cute-pattern">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                     <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-gray-900">Loved by Users Across Uganda</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div data-aos="fade-up" data-aos-delay="200" class="bg-white p-8 rounded-2xl shadow-lg">
+                        <svg class="w-8 h-8 text-primary opacity-20 mb-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 110-4 2 2 0 010 4zm0-6a2 2 0 110-4 2 2 0 010 4zM2 12a2 2 0 110-4 2 2 0 010 4zm16 0a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+                        <p class="text-gray-600 mb-6 font-medium">"Mali Hub completely changed how I see my money. For the first time, I feel in control and I'm finally saving consistently."</p>
+                        <div class="flex items-center">
+                            <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/100x100/EAF2FB/4A90E2?text=A" alt="User Avatar">
+                            <div>
+                                <p class="font-bold text-gray-900">Aisha N.</p>
+                                <p class="text-sm text-gray-500">Kampala</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                     <div data-aos="fade-up" data-aos-delay="300" class="bg-white p-8 rounded-2xl shadow-lg">
+                        <svg class="w-8 h-8 text-primary opacity-20 mb-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 110-4 2 2 0 010 4zm0-6a2 2 0 110-4 2 2 0 010 4zM2 12a2 2 0 110-4 2 2 0 010 4zm16 0a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+                        <p class="text-gray-600 mb-6 font-medium">"The predictive cash flow feature is a lifesaver! I run a small business and it helps me avoid surprises. Highly recommended."</p>
+                        <div class="flex items-center">
+                            <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/100x100/EAF2FB/4A90E2?text=D" alt="User Avatar">
+                            <div>
+                                <p class="font-bold text-gray-900">David O.</p>
+                                <p class="text-sm text-gray-500">Gulu</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                     <div data-aos="fade-up" data-aos-delay="400" class="bg-white p-8 rounded-2xl shadow-lg">
+                        <svg class="w-8 h-8 text-primary opacity-20 mb-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 110-4 2 2 0 010 4zm0-6a2 2 0 110-4 2 2 0 010 4zM2 12a2 2 0 110-4 2 2 0 010 4zm16 0a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+                        <p class="text-gray-600 mb-6 font-medium">"I love the community challenges. It makes saving fun and competitive. My friends and I are all using it."</p>
+                        <div class="flex items-center">
+                            <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/100x100/EAF2FB/4A90E2?text=S" alt="User Avatar">
+                            <div>
+                                <p class="font-bold text-gray-900">Sarah M.</p>
+                                <p class="text-sm text-gray-500">Mbarara</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-20">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-16">
+                     <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-gray-900">Made with Love, for You</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="about-card bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up">
+                        <div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary-light mx-auto mb-6">
+                            <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-4 text-primary">Our Story</h3>
+                        <p class="text-gray-600 text-center">Mali Hub started with a simple idea: managing money in Uganda should be easier. As young professionals ourselves, we were tired of juggling multiple apps and spreadsheets. We wanted one simple, beautiful place to see everything, so we decided to build it.</p>
+                    </div>
+                     <div class="about-card bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary-light mx-auto mb-6">
+                            <svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center mb-4 text-primary">Our Mission</h3>
+                        <p class="text-gray-600 text-center">Our mission is to empower young Ugandans to build financial independence. We believe that with the right tools, anyone can take control of their finances, reduce money-related stress, and build the future they want.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-cute-pattern">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                     <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-gray-900">Frequently Asked Questions</h2>
+                </div>
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-card bg-white rounded-xl faq-item shadow" data-aos="fade-up" data-aos-delay="200">
+                        <button class="w-full flex justify-between items-center text-left text-lg font-semibold p-6">
+                            <span>Is my data secure with Mali Hub?</span>
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="text-gray-600">Absolutely. We use bank-level 256-bit encryption and the latest security protocols to protect your data. We never store your bank credentials and we will never sell your information.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-card bg-white rounded-xl faq-item shadow" data-aos="fade-up" data-aos-delay="300">
+                        <button class="w-full flex justify-between items-center text-left text-lg font-semibold p-6">
+                            <span>Which banks can I connect?</span>
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="text-gray-600">We are constantly working to expand our network. Currently, we support major commercial banks and mobile money providers in Uganda. You can see the full list inside the app.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-card bg-white rounded-xl faq-item shadow" data-aos="fade-up" data-aos-delay="400">
+                        <button class="w-full flex justify-between items-center text-left text-lg font-semibold p-6">
+                            <span>Is Mali Hub free to use?</span>
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="text-gray-600">Mali Hub offers a free plan with all the essential features for tracking and budgeting. We also have a premium subscription that unlocks advanced features like unlimited investment goals and in-depth analytics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Mali Hub</h3>
+                    <p class="text-gray-400">Your partner in financial wellness.</p>
+                </div>
+                <!-- Links -->
+                <div>
+                    <h3 class="font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-400 hover:text-white">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Sign Up</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Login</a></li>
+                    </ul>
+                </div>
+                <!-- Legal -->
+                <div>
+                    <h3 class="font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Social -->
+                <div>
+                    <h3 class="font-semibold mb-4">Follow Us</h3>
+                    <div class="flex space-x-2">
+                        <!-- Facebook -->
+                        <a href="#" class="bg-gray-700 h-10 w-10 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <!-- Twitter -->
+                        <a href="#" class="bg-gray-700 h-10 w-10 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="#" class="bg-gray-700 h-10 w-10 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 012.828 2.828c.248.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-2.828 2.828c-.636.248-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-2.828-2.828c-.248-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 012.828-2.828c.636-.248 1.363.416 2.427.465C9.53 2.013 9.884 2 12.315 2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8a3 3 0 110-6 3 3 0 010 6zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="#" class="bg-gray-700 h-10 w-10 rounded-full flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                &copy; 2025 Mali Hub. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu, Calculator, and FAQ -->
+    <script>
+        // Mobile Menu
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Savings Calculator
+        const savingSlider = document.getElementById('daily-saving');
+        const savingAmountDisplay = document.getElementById('saving-amount-display');
+        const yearlyTotalDisplay = document.getElementById('yearly-total');
+        const piggyBank = document.getElementById('piggy-bank-svg');
+        const resultCard = document.getElementById('result-card');
+        
+        savingSlider.addEventListener('input', function() {
+            const dailyAmount = parseInt(this.value);
+            const maxAmount = parseInt(this.max);
+            const yearlyAmount = dailyAmount * 365;
+            
+            // Update text
+            savingAmountDisplay.textContent = `${dailyAmount.toLocaleString()} UGX`;
+            yearlyTotalDisplay.textContent = `${yearlyAmount.toLocaleString()} UGX`;
+            
+            // Animate piggy bank size
+            const scale = 1 + (dailyAmount / maxAmount) * 0.5; // Scale from 1 to 1.5
+            piggyBank.style.transform = `scale(${scale})`;
+
+            // Animate result card
+            resultCard.classList.add('scale-105');
+            setTimeout(() => {
+                resultCard.classList.remove('scale-105');
+            }, 300);
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const button = item.querySelector('button');
+            
+            button.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                
+                // Close all other open items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('open');
+                    }
+                });
+
+                // Toggle the current item
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+    
+    <!-- Typed.js for typing effect -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <!-- Vanilla-tilt.js for 3D tilt effect -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    <!-- AOS (Animate on Scroll) Library Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS Initialization
+        AOS.init({
+            duration: 800, // animation duration in ms
+            once: true, // whether animation should happen only once
+            offset: 100,
+        });
+
+        // Typed.js Initialization
+        new Typed('#typed-headline', {
+            strings: ['Your Cute and Smart <span class="text-primary">Financial Partner</span>.'],
+            typeSpeed: 50,
+            showCursor: true,
+            cursorChar: '|',
+            autoInsertCss: true,
+        });
+
+        // Vanilla-tilt.js Initialization
+        VanillaTilt.init(document.querySelectorAll(".feature-card, .about-card, .faq-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.1,
+        });
+    </script>
+
+</body>
+</html>
